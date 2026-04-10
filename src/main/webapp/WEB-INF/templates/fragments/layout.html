@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header(title)">
+    <h1 th:text="${title}"></h1>
+    <hr>
+</div>
+
+<div th:fragment="footer">
+    <hr>
+    <p>Hệ thống Quản lý Book Store</p>
+</div>
+</body>
+</html>

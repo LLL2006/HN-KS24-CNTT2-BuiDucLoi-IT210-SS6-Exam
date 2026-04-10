@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Danh sách sách</title>
+  <style>
+    .highlight { background-color: #ffeeba; font-weight: bold; color: red; }
+  </style>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header('TRANG DANH SÁCH SÁCH')}"></div>
+
+<table border="1" cellpadding="10">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Tên sách</th>
+    <th>Giá</th>
+    <th>Hành động</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="b : ${bookList}" th:classappend="${b.price >= 300000} ? 'highlight' : ''">
+    <td th:text="${b.id}"></td>
+    <td th:text="${b.name}"></td>
+    <td th:text="${#numbers.formatDecimal(b.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+    <td>
+      <a th:href="@{/books/{id}(id=${b.id})}">Xem chi tiết</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
